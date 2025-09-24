@@ -8,6 +8,7 @@ import Image from "next/image";
 import { Trash2, ShoppingBag } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/data";
 import Link from "next/link";
+import type { Product } from "@/lib/types";
 
 type CartSheetProps = {
     open: boolean;
@@ -44,7 +45,6 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
                       width={64}
                       height={80}
                       className="rounded-md object-cover"
-                      data-ai-hint={item.imageHint}
                     />
                     <div className="flex-grow">
                       <p className="font-semibold">{item.name}</p>

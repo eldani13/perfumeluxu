@@ -1,10 +1,9 @@
 export interface Product {
-  id: number;
+  id: string;
   name: string;
   description: string;
   price: number;
   image: string;
-  imageHint: string;
 }
 
 export interface CartItem extends Product {

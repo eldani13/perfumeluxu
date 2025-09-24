@@ -7,7 +7,7 @@ import { useToast } from "@/hooks/use-toast"
 interface CartContextType {
   cartItems: CartItem[];
   addToCart: (product: Product) => void;
-  removeFromCart: (productId: number) => void;
+  removeFromCart: (productId: string) => void;
   clearCart: () => void;
   itemCount: number;
   totalPrice: number;
@@ -35,7 +35,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       })
   };
 
-  const removeFromCart = (productId: number) => {
+  const removeFromCart = (productId: string) => {
     setCartItems(prevItems => {
         const existingItem = prevItems.find(item => item.id === productId);
         if (existingItem && existingItem.quantity > 1) {
