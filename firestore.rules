@@ -1,0 +1,69 @@
+/**
+ * @fileoverview Firestore Security Rules for LUXE Parfum.
+ *
+ * Core Philosophy:
+ * This ruleset provides open read access to the perfume catalog, testimonials,
+ * and contact information while restricting write access. Since the application
+ * is in a prototyping phase, data shape validation is relaxed to allow for faster iteration,
+ * but authorization is strictly enforced.
+ *
+ * Data Structure:
+ * The Firestore database contains three top-level collections: `perfumes`,
+ * `testimonials`, and `contact_info`. Each collection stores publicly accessible
+ * data about the respective entities.
+ *
+ * Key Security Decisions:
+ * - Public read access is granted for all collections to allow easy data retrieval
+ *   for display purposes.
+ * - Write access (create, update, delete) is denied across all collections since no
+ *   administrative interface or user-generated content is defined in the current scope.
+ *   If such features are added later, appropriate authorization checks (e.g., role-based
+ *   access control) should be implemented.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Grants open read access to the perfumes collection and denies all write operations.
+     * @path /perfumes/{perfumeId}
+     * @allow (get, list) Any user can read perfume data.
+     * @deny (create, update, delete) No user can create, update, or delete perfume data.
+     * @principle Allows public read access while restricting unauthorized modifications.
+     */
+    match /perfumes/{perfumeId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Grants open read access to the testimonials collection and denies all write operations.
+     * @path /testimonials/{testimonialId}
+     * @allow (get, list) Any user can read testimonial data.
+     * @deny (create, update, delete) No user can create, update, or delete testimonial data.
+     * @principle Allows public read access while restricting unauthorized modifications.
+     */
+    match /testimonials/{testimonialId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Grants open read access to the contact_info collection and denies all write operations.
+     * @path /contact_info/{contactInfoId}
+     * @allow (get, list) Any user can read contact information.
+     * @deny (create, update, delete) No user can create, update, or delete contact information.
+     * @principle Allows public read access while restricting unauthorized modifications.
+     */
+    match /contact_info/{contactInfoId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

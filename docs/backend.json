@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "Perfume": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Perfume",
+      "type": "object",
+      "description": "Represents a perfume product in the LUXE catalog.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Perfume entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the perfume."
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief description of the perfume."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the perfume."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the perfume's image.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "imageUrl"
+      ]
+    },
+    "Testimonial": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Testimonial",
+      "type": "object",
+      "description": "Represents a customer testimonial or review.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Testimonial entity."
+        },
+        "author": {
+          "type": "string",
+          "description": "Name of the testimonial author."
+        },
+        "content": {
+          "type": "string",
+          "description": "The testimonial text."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Rating given by the customer (e.g., 1-5 stars)."
+        }
+      },
+      "required": [
+        "id",
+        "author",
+        "content",
+        "rating"
+      ]
+    },
+    "ContactInfo": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactInfo",
+      "type": "object",
+      "description": "Represents contact information for LUXE.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactInfo entity."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Phone number for contact."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address for contact.",
+          "format": "email"
+        },
+        "address": {
+          "type": "string",
+          "description": "Physical address (if applicable)."
+        },
+        "socialMediaLinks": {
+          "type": "array",
+          "description": "An array of social media links",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "phoneNumber",
+        "email"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/perfumes/{perfumeId}",
+        "definition": {
+          "entityName": "Perfume",
+          "schema": {
+            "$ref": "#/backend/entities/Perfume"
+          },
+          "description": "Stores perfume product information. No denormalization needed as this data is publicly accessible.",
+          "params": [
+            {
+              "name": "perfumeId",
+              "description": "Unique identifier for the perfume product."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/testimonials/{testimonialId}",
+        "definition": {
+          "entityName": "Testimonial",
+          "schema": {
+            "$ref": "#/backend/entities/Testimonial"
+          },
+          "description": "Stores customer testimonials and reviews. No denormalization needed as this data is publicly accessible.",
+          "params": [
+            {
+              "name": "testimonialId",
+              "description": "Unique identifier for the testimonial."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contact_info/{contactInfoId}",
+        "definition": {
+          "entityName": "ContactInfo",
+          "schema": {
+            "$ref": "#/backend/entities/ContactInfo"
+          },
+          "description": "Stores contact information for LUXE. No denormalization needed as this data is publicly accessible.",
+          "params": [
+            {
+              "name": "contactInfoId",
+              "description": "Unique identifier for the contact information document."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to store product catalog information (perfumes) and general website content such as testimonials and contact details for LUXE Parfum. A flat collection structure is chosen for perfumes, testimonials, and contact info to simplify data access and management. Since authorization independence is not a major concern for this use case (as no user-specific data ownership is specified and all data is assumed to be publicly accessible for display), denormalization is not applied. This also supports the 'QAPs' principle, as list operations are straightforward since filtering and access control aren't primary concerns at this stage. This design prioritizes simplicity and ease of use for a small catalog with testimonials and contact details."
+  }
+}
